@@ -1,19 +1,22 @@
 ---
 type: interview-practice
 created: 2026-09-30
-updated: 2026-11-14
+updated: 2026-12-15
 ---
 # Local LeetCode
 
-20 standalone Medium/Hard Python exercises, plus two curated Medium/Hard interview routes.
+20 Python exercises and 11 MySQL exercises. Choose a language below.
 
 ## Choose a route
 
+- [SQL exercises](sql/README.md) and [running MySQL with Docker Desktop](sql/README.md#run-with-docker)
+- [Python exercises](python/)
+
 - [Waymo data engineering](docs/waymo_interview_prep.md)
 - [NVIDIA marketing data engineering](docs/nvidia_interview_prep.md)
-- [Full exercise catalog and overlap analysis](docs/practice_catalog.md)
+- [Python exercise catalog and overlap analysis](docs/practice_catalog.md)
 
-## Setup and practice
+## Python setup and practice
 
 Install Git and Python 3.10 or later. No additional packages are required.
 
@@ -25,7 +28,7 @@ cd local-leetcode
 Choose a question from a route, read its problem statement, and implement `main.py`. For a local exercise, run its existing tests before comparing with `solution.py`:
 
 ```bash
-cd 35_required_event_window
+cd python/35_required_event_window
 python3 -m unittest -v test_case.py
 python3 main.py
 ```

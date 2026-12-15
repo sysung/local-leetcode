@@ -1,0 +1,18 @@
+CREATE TEMPORARY TABLE changes (
+    event_id INT PRIMARY KEY, trip_id INT, revision INT, arrived_at DATETIME,
+    action_code CHAR(1), cents INT
+);
+CREATE TEMPORARY TABLE facts (trip_id INT PRIMARY KEY, cents INT);
+INSERT INTO changes VALUES
+(1,10,1,'2026-01-01 08:00','U',100),
+(2,10,2,'2026-01-01 09:00','U',120),
+(3,10,1,'2026-01-01 11:00','U',100),
+(4,11,1,'2026-01-01 09:00','U',NULL),
+(5,12,1,'2026-01-01 09:00','U',50),
+(6,12,2,'2026-01-01 12:00','D',NULL),
+(7,13,1,'2026-01-01 11:00','U',NULL),
+(8,14,1,'2026-01-01 10:00','U',NULL),
+(9,14,2,'2026-01-01 12:01','U',99),
+(10,15,1,'2026-01-01 09:00','U',10),
+(11,15,1,'2026-01-01 09:00','U',20);
+INSERT INTO facts VALUES (10,100),(12,50),(13,0),(14,NULL),(15,20),(16,NULL);

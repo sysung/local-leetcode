@@ -1,0 +1,20 @@
+DROP TEMPORARY TABLE IF EXISTS rides;
+DROP TEMPORARY TABLE IF EXISTS fare_rules;
+CREATE TEMPORARY TABLE rides (ride_id INT PRIMARY KEY, market VARCHAR(20) NOT NULL, started_at DATETIME NOT NULL);
+CREATE TEMPORARY TABLE fare_rules (
+  rule_id INT PRIMARY KEY, market VARCHAR(20) NOT NULL,
+  valid_from DATETIME NOT NULL, valid_to DATETIME,
+  base_fare DECIMAL(8,2) NOT NULL
+);
+INSERT INTO fare_rules VALUES
+(1, 'Austin', '2026-01-01 00:00:00', '2026-02-01 00:00:00', 5.00),
+(2, 'Austin', '2026-02-01 00:00:00', NULL, 6.00),
+(3, 'Phoenix', '2026-01-01 00:00:00', '2026-03-01 00:00:00', 4.00),
+(4, 'Phoenix', '2026-02-01 00:00:00', NULL, 4.00);
+INSERT INTO rides VALUES
+(205, 'Denver', '2026-02-10 08:00:00'),
+(202, 'Austin', '2026-02-01 00:00:00'),
+(204, 'Phoenix', '2026-02-10 08:00:00'),
+(201, 'Austin', '2026-01-31 23:59:59'),
+(206, 'Austin', '2025-12-31 23:59:59'),
+(203, 'Phoenix', '2026-01-10 08:00:00');

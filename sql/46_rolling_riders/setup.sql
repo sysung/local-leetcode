@@ -1,0 +1,17 @@
+DROP TEMPORARY TABLE IF EXISTS markets;
+DROP TEMPORARY TABLE IF EXISTS report_calendar;
+DROP TEMPORARY TABLE IF EXISTS ride_activity;
+CREATE TEMPORARY TABLE markets (market_id INT PRIMARY KEY);
+CREATE TEMPORARY TABLE report_calendar (report_date DATE PRIMARY KEY);
+CREATE TEMPORARY TABLE ride_activity (
+ ride_id INT PRIMARY KEY, market_id INT NOT NULL, rider_id INT NOT NULL,
+ activity_date DATE NOT NULL
+);
+INSERT INTO markets VALUES (3),(1),(2);
+INSERT INTO report_calendar VALUES ('2026-01-10'),('2026-01-07'),('2026-01-08');
+INSERT INTO ride_activity VALUES
+ (8,1,13,'2026-01-08'),(1,1,10,'2026-01-01'),
+ (2,1,10,'2026-01-02'),(3,1,11,'2026-01-01'),
+ (4,1,12,'2026-01-07'),(5,1,12,'2026-01-07'),
+ (6,2,10,'2026-01-01'),(7,1,99,'2025-12-31'),
+ (9,1,14,'2026-01-11');

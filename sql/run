@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+set -eo pipefail
+
+usage() {
+    echo 'Usage: ../run [start|file.sql|main|solution]' >&2
+    exit 2
+}
+
+[[ $# -le 1 ]] || usage
+query=${1:-main.sql}
+case "$query" in
+    main|solution) query="$query.sql" ;;
+    start|*.sql) ;;
+    *) usage ;;
+esac
+if [[ $query != start ]]; then
+    if [[ ! -r setup.sql ]]; then
+        echo 'Run ../run from inside a SQL exercise folder containing setup.sql.' >&2
+        exit 1
+    fi
+    if [[ ! -f $query || ! -r $query ]]; then
+        echo "Cannot read $query" >&2
+        exit 1
+    fi
+fi
+
+name=${LEET_MYSQL_CONTAINER:-leet-mysql}
+if ! docker container inspect "$name" >/dev/null 2>&1; then
+    password=$(openssl rand -hex 24)
+    docker run -d --name "$name" --network none \
+        -e MYSQL_ROOT_PASSWORD="$password" -e MYSQL_DATABASE=practice mysql:8.4 >/dev/null
+elif [[ $(docker inspect -f '{{.State.Running}}' "$name") != true ]]; then
+    docker start "$name" >/dev/null
+fi
+
+# The temporary initialization server accepts socket connections before port 3306 opens.
+deadline=$((SECONDS + 90))
+until docker exec "$name" mysqladmin --protocol=tcp -h127.0.0.1 --connect-timeout=2 ping >/dev/null 2>&1; do
+    if (( SECONDS >= deadline )); then
+        echo "MySQL did not start in 90 seconds. Check docker logs $name." >&2
+        exit 1
+    fi
+    sleep 1
+done
+
+if ! docker exec "$name" mysql -ulearner practice -e 'SELECT 1' >/dev/null 2>&1; then
+    docker exec -i "$name" sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot' <<'SQL'
+CREATE USER IF NOT EXISTS 'learner'@'localhost';
+GRANT CREATE TEMPORARY TABLES ON practice.* TO 'learner'@'localhost';
+SQL
+fi
+
+if [[ $query == start ]]; then
+    echo "MySQL is ready in $name."
+    exit 0
+fi
+
+cat -- setup.sql "$query" | docker exec -i "$name" mysql -t -ulearner practice

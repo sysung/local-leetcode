@@ -1,0 +1,1 @@
+-- Write your MySQL 8.4 query here.

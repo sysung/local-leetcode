@@ -2,6 +2,8 @@
 
 Updated November 17, 2026.
 
+For SQL preparation, see the [MySQL exercises](../sql/README.md) and [research notes](waymo_sql.md).
+
 The initial interview is **45 minutes of general coding, up to LeetCode Medium**. Use Python for the practice below. The recruiter also lists C++ and Java. Review arrays, hash maps, sets, strings, sorting, grouping and aggregation, and sliding windows. Skip advanced graphs, bit manipulation, and complex dynamic programming for this screen. [Recruiter email and attached Coding Prep Guide](https://mail.google.com/mail/u/0/#inbox/FMfcgzQjgqQBNCjfKZtpLMgXzqHHRmJF)
 
 ## One-day practice order
@@ -10,7 +12,7 @@ Do the first three problems in order. Budget about two hours for 45 minutes on L
 
 | Rank | Problem | Level | What to review |
 | --- | --- | --- | --- |
-| 1 | [Local 28. Sessionize behavioral events](../28_behavioral_sessions/README.md) | Medium | Sort and scan groups. Check shuffled rows, exact duplicates, and a gap equal to the timeout. Explain memory use if one user has most of the events. |
+| 1 | [Local 28. Sessionize behavioral events](../python/28_behavioral_sessions/README.md) | Medium | Sort and scan groups. Check shuffled rows, exact duplicates, and a gap equal to the timeout. Explain memory use if one user has most of the events. |
 | 2 | [LC 49. Group Anagrams](https://leetcode.com/problems/group-anagrams/) | Medium | Group strings by a stable key. Compare sorted keys with character-count keys for a fixed alphabet. Try duplicate and empty strings. |
 | 3 | [LC 3. Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) | Medium | Variable sliding window. Explain what makes the window valid and why each pointer moves only forward. Dry-run `abba`. |
 
@@ -20,12 +22,12 @@ Work down this list after reviewing the first three.
 
 | Rank | Problem | Level | What to review |
 | --- | --- | --- | --- |
-| 4 | [Local 32. Materialize profile state from CDC](../32_cdc_profile_state/README.md) | Medium | Keep one winning version per key. Check replayed rows, out-of-order updates, delete ties, and the cost of sorting the output. |
-| 5 | [Local 09. Combine hardware test sessions](../09_merge_test_intervals/README.md) or [LC 56. Merge Intervals](https://leetcode.com/problems/merge-intervals/) | Medium | Sort and scan intervals. Use the local version for the input-mutation contract. Both let you rehearse touching endpoints. |
+| 4 | [Local 32. Materialize profile state from CDC](../python/32_cdc_profile_state/README.md) | Medium | Keep one winning version per key. Check replayed rows, out-of-order updates, delete ties, and the cost of sorting the output. |
+| 5 | [Local 09. Combine hardware test sessions](../python/09_merge_test_intervals/README.md) or [LC 56. Merge Intervals](https://leetcode.com/problems/merge-intervals/) | Medium | Sort and scan intervals. Use the local version for the input-mutation contract. Both let you rehearse touching endpoints. |
 | 6 | [LC 643. Maximum Average Subarray I](https://leetcode.com/problems/maximum-average-subarray-i/) | Easy | Fixed-size sliding window with a running aggregate. Check all-negative input, `k = 1`, and `k = n`. |
-| 7 | [Local 08. Detect repeated device failures](../08_rolling_failure_alerts/README.md) | Medium | Track a time window per key. Explain eviction at the cutoff and how many entries stay in memory, including when inactive keys retain stale entries. |
+| 7 | [Local 08. Detect repeated device failures](../python/08_rolling_failure_alerts/README.md) | Medium | Track a time window per key. Explain eviction at the cutoff and how many entries stay in memory, including when inactive keys retain stale entries. |
 | 8 | [LC 217. Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) | Easy | Array scan, set membership, early exit, and the memory cost of tracking distinct values. |
-| 9 | [Local 05. Rank the most frequent failure codes](../05_top_failure_codes/README.md) | Medium | Revisit your frequency map. Explain full sorting as a baseline and when a bounded heap helps. Include tie ordering, distinct-key memory, and sorting the final selection. |
+| 9 | [Local 05. Rank the most frequent failure codes](../python/05_top_failure_codes/README.md) | Medium | Revisit your frequency map. Explain full sorting as a baseline and when a bounded heap helps. Include tie ordering, distinct-key memory, and sorting the final selection. |
 
 ## Run one 45-minute mock
 

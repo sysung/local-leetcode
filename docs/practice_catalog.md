@@ -1,31 +1,31 @@
 # Practice catalog: 20 focused questions
 
-Reviewed November 14, 2026. The bank now contains 20 Medium/Hard exercises: 17 retained or upgraded questions and three additions. Folder IDs stay stable. The role guides set their own practice order. For shared questions, reuse your implementation and rehearse the discussion for each role.
+Reviewed November 14, 2026. The Python bank contains 20 Medium/Hard exercises: 17 retained or upgraded questions and three additions. Folder IDs stay stable. The role guides set their own practice order. For shared questions, reuse your implementation and rehearse the discussion for each role.
 
 Relevance is a preparation judgment based on the user's roles and interview experience, not a verified team requirement. Local difficulty comes from each README. The [Waymo route](waymo_interview_prep.md) and [NVIDIA route](nvidia_interview_prep.md) own the role-specific selections, official LeetCode comparisons and complexity discussion.
 
 | Exercise | Difficulty | Theme | Why retain it |
 | --- | --- | --- | --- |
-| [05](../05_top_failure_codes/README.md) | Medium | Bounded top-k selection | Upgraded from Easy: select with a heap; deterministic ties. Audience sets and multiset reconciliation become discussion follow-ups. |
-| [07](../07_merge_sorted_streams/README.md) | Medium | K-way sorted-list merge | Ordinary lists, position tracking and stable timestamp ties; heap merging remains the core skill. |
-| [08](../08_rolling_failure_alerts/README.md) | Medium | Rolling per-key counts | Time-based eviction and threshold emission; distinct from sessionization. |
-| [09](../09_merge_test_intervals/README.md) | Medium | Interval union | Merge overlapping/touching intervals; does not count concurrency. |
-| [10](../10_order_etl_tasks/README.md) | Medium | Topological ordering | Cycle detection and deterministic ready-task selection. |
-| [12](../12_sliding_temperature_median/README.md) | Hard | Sliding median | Heap balancing, expiration and bounded memory. |
-| [13](../13_partition_processing_batches/README.md) | Hard | Binary search on answer | Monotonic batch-feasibility predicate; distinct from predecessor lookup. |
-| [15](../15_event_time_windows/README.md) | Hard | Event-time windows | Late-event rejection, watermark finalization and open-window state. |
-| [24](../24_peak_running_jobs/README.md) | Medium | Peak concurrency | Half-open interval sweep; distinct from union. |
-| [25](../25_shortest_ordered_log_match/README.md) | Hard | Ordered minimum window | Subsequence order matters; distinct from unordered coverage. |
-| [27](../27_identity_components/README.md) | Medium | Identity components | Undirected components with canonical IDs. |
-| [28](../28_behavioral_sessions/README.md) | Medium | Behavioral sessions | Per-user sorting and inactivity gaps; high marketing relevance. |
-| [29](../29_last_touch_attribution/README.md) | Medium | Last-touch attribution | Temporal lookup with lookback and deterministic campaign ties. |
-| [32](../32_cdc_profile_state/README.md) | Medium | Versioned CDC state | Tombstones and replay; deduplication and consent are policy follow-ups. |
-| [33](../33_completed_offset_prefix/README.md) | Medium | Completed prefix | Gaps, partitions and safe checkpoint advancement. |
-| [34](../34_lineage_erasure_reachability/README.md) | Medium | Downstream reachability | Directed lineage traversal; neither components nor topological order. |
-| [35](../35_required_event_window/README.md) | Hard | Multiset minimum window | Frequency counts, duplicate requirements and earliest index ties. |
-| [36](../36_contiguous_target_sum/README.md) | Medium | Prefix-sum counting | New: signed contiguous aggregates; repeated prefixes require counts. |
-| [37](../37_historical_key_value/README.md) | Medium | Historical key-value API | New: online append and binary-search query; batch attribution does not teach API state. |
-| [38](../38_container_with_most_water/README.md) | Medium | Two-pointer optimization | New: standard container geometry and elimination proof; no forced business story. |
+| [05](../python/05_top_failure_codes/README.md) | Medium | Bounded top-k selection | Upgraded from Easy: select with a heap; deterministic ties. Audience sets and multiset reconciliation become discussion follow-ups. |
+| [07](../python/07_merge_sorted_streams/README.md) | Medium | K-way sorted-list merge | Ordinary lists, position tracking and stable timestamp ties; heap merging remains the core skill. |
+| [08](../python/08_rolling_failure_alerts/README.md) | Medium | Rolling per-key counts | Time-based eviction and threshold emission; distinct from sessionization. |
+| [09](../python/09_merge_test_intervals/README.md) | Medium | Interval union | Merge overlapping/touching intervals; does not count concurrency. |
+| [10](../python/10_order_etl_tasks/README.md) | Medium | Topological ordering | Cycle detection and deterministic ready-task selection. |
+| [12](../python/12_sliding_temperature_median/README.md) | Hard | Sliding median | Heap balancing, expiration and bounded memory. |
+| [13](../python/13_partition_processing_batches/README.md) | Hard | Binary search on answer | Monotonic batch-feasibility predicate; distinct from predecessor lookup. |
+| [15](../python/15_event_time_windows/README.md) | Hard | Event-time windows | Late-event rejection, watermark finalization and open-window state. |
+| [24](../python/24_peak_running_jobs/README.md) | Medium | Peak concurrency | Half-open interval sweep; distinct from union. |
+| [25](../python/25_shortest_ordered_log_match/README.md) | Hard | Ordered minimum window | Subsequence order matters; distinct from unordered coverage. |
+| [27](../python/27_identity_components/README.md) | Medium | Identity components | Undirected components with canonical IDs. |
+| [28](../python/28_behavioral_sessions/README.md) | Medium | Behavioral sessions | Per-user sorting and inactivity gaps; high marketing relevance. |
+| [29](../python/29_last_touch_attribution/README.md) | Medium | Last-touch attribution | Temporal lookup with lookback and deterministic campaign ties. |
+| [32](../python/32_cdc_profile_state/README.md) | Medium | Versioned CDC state | Tombstones and replay; deduplication and consent are policy follow-ups. |
+| [33](../python/33_completed_offset_prefix/README.md) | Medium | Completed prefix | Gaps, partitions and safe checkpoint advancement. |
+| [34](../python/34_lineage_erasure_reachability/README.md) | Medium | Downstream reachability | Directed lineage traversal; neither components nor topological order. |
+| [35](../python/35_required_event_window/README.md) | Hard | Multiset minimum window | Frequency counts, duplicate requirements and earliest index ties. |
+| [36](../python/36_contiguous_target_sum/README.md) | Medium | Prefix-sum counting | New: signed contiguous aggregates; repeated prefixes require counts. |
+| [37](../python/37_historical_key_value/README.md) | Medium | Historical key-value API | New: online append and binary-search query; batch attribution does not teach API state. |
+| [38](../python/38_container_with_most_water/README.md) | Medium | Two-pointer optimization | New: standard container geometry and elimination proof; no forced business story. |
 
 ## What was removed or combined
 
