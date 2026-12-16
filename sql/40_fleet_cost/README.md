@@ -1,8 +1,10 @@
 # 40. Fleet cost per mile · Medium
 
-Which markets spend the most on repairs relative to miles driven? Produce one row per market for the supplied month.
+Write a SQL query to calculate the **repair cost per mile** for each market. The input covers one month.
 
 ## Input
+
+See [setup.sql](setup.sql) for the sample rows.
 
 ### `fleet`
 
@@ -12,17 +14,6 @@ Each car belongs to one market.
 |---|---|---|
 | `car_id` | `INT PRIMARY KEY` | Unique car ID. |
 | `market` | `VARCHAR(10)` | Market assigned to the car. |
-
-**Data from [setup.sql](setup.sql)**
-
-| `car_id` | `market` |
-| ---: | --- |
-| 1 | SF |
-| 2 | SF |
-| 3 | LA |
-| 4 | LA |
-| 5 | PHX |
-| 6 | SEA |
 
 ### `trips`
 
@@ -34,16 +25,6 @@ A car can make multiple trips.
 | `car_id` | `INT` | Car that made the trip. Matches `fleet.car_id`. |
 | `miles` | `INT` | Miles driven on this trip. |
 
-**Data from [setup.sql](setup.sql)**
-
-| `trip_id` | `car_id` | `miles` |
-| ---: | ---: | ---: |
-| 1 | 1 | 10 |
-| 2 | 1 | 10 |
-| 3 | 2 | 80 |
-| 4 | 3 | 50 |
-| 5 | 5 | 0 |
-
 ### `repairs`
 
 A car can have multiple repairs.
@@ -54,18 +35,14 @@ A car can have multiple repairs.
 | `car_id` | `INT` | Car that received the repair. Matches `fleet.car_id`. |
 | `cost_usd` | `INT` | Cost of this repair in US dollars. |
 
-**Data from [setup.sql](setup.sql)**
-
-| `repair_id` | `car_id` | `cost_usd` |
-| ---: | ---: | ---: |
-| 1 | 1 | 15 |
-| 2 | 1 | 15 |
-| 3 | 4 | 25 |
-| 4 | 5 | 10 |
-
 ## Rules
 
-Count every fleet car. Include all repair costs, even for parked cars. Missing trips and repairs contribute zero. Divide total market cost by total market miles, round to two decimals, and return NULL for zero miles. Sort by market ascending.
+Return **one row per market** in `fleet`, sorted by `market` in ascending order.
+
+- **`cars`** — Count each car once, even if it had no trips or repairs.
+- **`miles`** — Add up the miles from all trips in the market. Cars with no trips contribute 0 miles.
+- **`cost_usd`** — Add up all repair costs, including repairs on cars that never drove. Cars with no repairs contribute $0.
+- **`cost_per_mile`** — Divide the market’s total `cost_usd` by its total `miles` and round to two decimal places. If the market drove 0 miles, return `NULL`.
 
 ## Expected output
 
@@ -76,9 +53,15 @@ Count every fleet car. Include all repair costs, even for parked cars. Missing t
 | SEA | 1 | 0 | 0 | NULL |
 | SF | 2 | 100 | 30 | 0.30 |
 
-SF car 1 has two different $15 repairs and two 10-mile trips. Car 2 adds 80 miles without any repairs.
+### Explanation
 
-**Follow-up** Explain how a direct join could inflate both totals. Would equal inflation always preserve the market ratio?
+- **SF** — Car 1 made two 10-mile trips and had two separate $15 repairs. Car 2 drove 80 miles and had no repairs. Together they drove 100 miles, so the cost per mile is `30 / 100 = 0.30`.
+- **LA** — Car 3 drove 50 miles. Car 4 stayed parked but needed a $25 repair. Both cars count, so the cost per mile is `25 / 50 = 0.50`.
+- **PHX and SEA** — PHX recorded a trip of 0 miles. SEA recorded no trips. Both markets report `NULL` for `cost_per_mile`.
+
+## Follow-up
+
+If you join `trips` and `repairs` directly on `car_id`, how many rows do you get for car 1? What happens to SF’s cost per mile if you count car 1’s trips and repairs twice but count car 2’s trip once?
 
 ## Run with Docker
 
